@@ -23,7 +23,9 @@ export const Fieldset: Component<PrimitiveFieldset.RootProps> = (props) => {
     <PrimitiveFieldset.Root
       data-slot='field-set'
       class={cn(
-        'gap-4 has-data-[slot=checkbox-group]:gap-3 has-data-[slot=radio-group]:gap-3 flex flex-col',
+        // A fieldset otherwise grows to its content's min width, so a wide table
+        // Would push the whole form past the viewport instead of scrolling.
+        'min-w-0 gap-4 has-data-[slot=checkbox-group]:gap-3 has-data-[slot=radio-group]:gap-3 flex flex-col',
         local.class,
       )}
       {...others}
