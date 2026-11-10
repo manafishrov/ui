@@ -23,9 +23,9 @@ export const TagsInputControl: Component<TagsInputPrimitive.ControlProps> = (pro
   return (
     <TagsInputPrimitive.Control
       class={cn(
-        'group min-h-10 py-1.5 pr-8 pl-2.5 text-sm [&_svg:not([class*="size-"])]:size-4 gap-1 shadow-sm relative flex w-full flex-wrap items-center rounded-lg border border-input bg-transparent transition-colors outline-none disabled:cursor-not-allowed disabled:opacity-50 dark:bg-input/30 dark:hover:bg-input/50 [&_svg]:pointer-events-none [&_svg]:shrink-0',
-        'focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50',
-        'data-[invalid=true]:border-destructive data-[invalid=true]:ring-[3px] data-[invalid=true]:ring-destructive/20 dark:data-[invalid=true]:ring-destructive/40',
+        'group min-h-9 pointer-coarse:min-h-11 py-1.5 pr-8 pl-2.5 text-sm [&_svg:not([class*="size-"])]:size-4 gap-1 relative flex w-full flex-wrap items-center rounded-lg border border-input bg-card shadow-none transition-colors outline-none disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0',
+        'focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/60',
+        'data-[invalid=true]:border-destructive data-[invalid=true]:ring-2 data-[invalid=true]:ring-destructive/20 dark:data-[invalid=true]:ring-destructive/40',
         'data-[disabled=true]:bg-input/50 data-[disabled=true]:opacity-50 dark:data-[disabled=true]:bg-input/80',
         'data-[readonly=true]:focus-within:border-input data-[readonly=true]:focus-within:ring-0',
         local.class,
@@ -106,7 +106,7 @@ export const TagsInputItemInput: Component<TagsInputPrimitive.ItemInputProps> = 
     <TagsInputPrimitive.ItemInput
       class={cn(
         'py-0 px-1.5 h-6 text-xs rounded-md border border-input bg-background text-foreground outline-none',
-        'focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50',
+        'focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/60',
         local.class,
       )}
       {...others}

@@ -19,7 +19,7 @@ const MarqueeDocPage: Component = () => (
       <Lead>{m.docs_component_marquee_description()}</Lead>
     </div>
 
-    <Marquee class='max-w-md rounded-md border' autoFill speed={50} spacing='1rem'>
+    <Marquee class='max-w-md min-w-0 w-full rounded-md border' autoFill speed={50} spacing='1rem'>
       <MarqueeEdge side='start' />
       <MarqueeEdge side='end' class='bg-linear-to-l' />
       <MarqueeViewport>

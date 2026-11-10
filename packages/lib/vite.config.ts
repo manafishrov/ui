@@ -44,6 +44,7 @@ export default defineConfig({
         'src/components/Marquee.tsx',
         'src/components/marquee/index.ts',
         'src/components/Menu.tsx',
+        'src/components/Measurement.tsx',
         'src/components/MenuCombobox.tsx',
         'src/components/NavigationMenu.tsx',
         'src/components/NumberInput.tsx',

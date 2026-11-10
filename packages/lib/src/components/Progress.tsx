@@ -59,7 +59,7 @@ export const ProgressTrack: Component<ProgressPrimitive.TrackProps> = (props) =>
   return (
     <ProgressPrimitive.Track
       class={cn(
-        'h-2 relative flex w-full items-center overflow-x-hidden rounded-full bg-muted',
+        'h-1 relative flex w-full items-center overflow-x-hidden rounded-sm bg-muted',
         local.class,
       )}
       data-slot='progress-track'

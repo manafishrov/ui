@@ -45,9 +45,9 @@ export const ComboboxControl: Component<ComboboxPrimitive.ControlProps> = (props
     <ComboboxPrimitive.Control
       data-slot='combobox-control'
       class={cn(
-        'group min-h-10 py-1.5 pr-2 pl-2.5 text-sm [&_svg:not([class*="size-"])]:size-4 gap-1 shadow-sm flex w-full flex-wrap items-center rounded-lg border border-input bg-transparent transition-colors outline-none disabled:cursor-not-allowed disabled:opacity-50 dark:bg-input/30 dark:hover:bg-input/50 [&_svg]:pointer-events-none [&_svg]:shrink-0',
-        'has-focus-visible:border-ring has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50',
-        'data-[invalid=true]:border-destructive data-[invalid=true]:ring-[3px] data-[invalid=true]:ring-destructive/20 dark:data-[invalid=true]:ring-destructive/40',
+        'group min-h-9 pointer-coarse:min-h-11 py-1.5 pr-2 pl-2.5 text-sm [&_svg:not([class*="size-"])]:size-4 gap-1 flex w-full flex-wrap items-center rounded-lg border border-input bg-card shadow-none transition-colors outline-none hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0',
+        'has-focus-visible:border-ring has-focus-visible:ring-2 has-focus-visible:ring-ring/60',
+        'data-[invalid=true]:border-destructive data-[invalid=true]:ring-2 data-[invalid=true]:ring-destructive/20 dark:data-[invalid=true]:ring-destructive/40',
         'data-[disabled=true]:bg-input/50 data-[disabled=true]:opacity-50 dark:data-[disabled=true]:bg-input/80',
         'data-[readonly=true]:cursor-default data-[readonly=true]:has-focus-visible:border-input data-[readonly=true]:has-focus-visible:ring-0',
         local.class,
@@ -64,7 +64,7 @@ export const ComboboxInput: Component<ComboboxPrimitive.InputProps> = (props) =>
     <ComboboxPrimitive.Input
       data-slot='combobox-input'
       class={cn(
-        'min-w-16 flex-1 bg-transparent outline-none placeholder:text-muted-foreground focus-visible:ring-0',
+        'min-w-16 text-base md:text-sm flex-1 bg-transparent outline-none placeholder:text-muted-foreground focus-visible:ring-0',
         local.class,
       )}
       {...others}
@@ -77,7 +77,10 @@ export const ComboboxTrigger: Component<ComboboxPrimitive.TriggerProps> = (props
   return (
     <ComboboxPrimitive.Trigger
       data-slot='combobox-trigger'
-      class={cn('text-muted-foreground transition-colors hover:text-foreground', local.class)}
+      class={cn(
+        'pointer-coarse:min-h-11 pointer-coarse:min-w-11 flex items-center justify-center text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring',
+        local.class,
+      )}
       {...others}
     >
       {local.children ?? <ExpandMoreIcon class='size-4' />}
@@ -90,7 +93,7 @@ export const ComboboxClearTrigger: Component<ComboboxPrimitive.ClearTriggerProps
     <ComboboxPrimitive.ClearTrigger
       data-slot='combobox-clear'
       class={cn(
-        'p-0.5 rounded-[4px] text-muted-foreground transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none',
+        'pointer-coarse:min-h-11 pointer-coarse:min-w-11 p-0.5 flex items-center justify-center rounded-[4px] text-muted-foreground transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:outline-none',
         local.class,
       )}
       {...others}
@@ -112,7 +115,7 @@ export const ComboboxContent: Component<ComboboxPrimitive.ContentProps> = (props
     <ComboboxPrimitive.Content
       data-slot='combobox-content'
       class={cn(
-        'min-w-36 shadow-md relative isolate z-50 max-h-(--available-height) w-(--anchor-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-popover text-popover-foreground ring-1 ring-foreground/10 duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95',
+        'min-w-36 relative isolate z-50 max-h-(--available-height) w-(--anchor-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-popover text-popover-foreground shadow-floating ring-1 ring-foreground/10 duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0  data-[state=open]:animate-in data-[state=open]:fade-in-0 ',
         local.class,
       )}
       {...others}
@@ -126,7 +129,7 @@ export const ComboboxItem: Component<ComboboxPrimitive.ItemProps> = (props) => {
     <ComboboxPrimitive.Item
       data-slot='combobox-item'
       class={cn(
-        "gap-1.5 py-1 pr-8 pl-1.5 text-sm [&_svg:not([class*='size-'])]:size-4 *:[span]:last:gap-2 relative flex w-full cursor-default items-center rounded-md outline-hidden select-none data-disabled:pointer-events-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 *:[span]:last:flex *:[span]:last:items-center",
+        "min-h-8 pointer-coarse:min-h-11 gap-1.5 py-1 pr-8 pl-1.5 text-sm [&_svg:not([class*='size-'])]:size-4 *:[span]:last:gap-2 relative flex w-full cursor-default items-center rounded-md outline-hidden select-none data-disabled:pointer-events-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 *:[span]:last:flex *:[span]:last:items-center",
         local.class,
       )}
       {...others}

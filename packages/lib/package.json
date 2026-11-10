@@ -232,17 +232,19 @@
       "types": "./dist/components/Typography.d.ts",
       "import": "./dist/components/Typography.js"
     },
-    "./theme": "./dist/theme.css"
+    "./theme": "./dist/theme.css",
+    "./measurement": {
+      "types": "./dist/components/Measurement.d.ts",
+      "import": "./dist/components/Measurement.js"
+    }
   },
   "publishConfig": {
     "access": "public"
   },
   "dependencies": {
     "@ark-ui/solid": "5.39.3",
-    "@fontsource-variable/google-sans-code": "5.3.2",
-    "@fontsource-variable/google-sans-flex": "5.3.2",
-    "@fontsource/chakra-petch": "5.3.0",
-    "@fontsource/rajdhani": "5.3.0",
+    "@fontsource-variable/geist": "5.3.0",
+    "@fontsource-variable/geist-mono": "5.3.0",
     "tailwind-merge": "3.7.0",
     "tailwind-variants": "3.3.1"
   },

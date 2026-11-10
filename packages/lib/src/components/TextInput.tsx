@@ -41,9 +41,9 @@ export const TextInputControl: Component<ComponentProps<'div'>> = (props) => {
           {...(field().invalid && { 'data-invalid': 'true' })}
           {...(field().readOnly && { 'data-readonly': 'true' })}
           class={cn(
-            'min-w-0 h-8 relative flex w-full items-center overflow-hidden rounded-lg border border-input transition-colors outline-none dark:bg-input/30',
-            'has-focus-visible:border-ring has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50',
-            'data-[invalid=true]:border-destructive data-[invalid=true]:ring-[3px] data-[invalid=true]:ring-destructive/20 dark:data-[invalid=true]:ring-destructive/40',
+            'min-w-0 h-9 pointer-coarse:h-11 relative flex w-full items-center overflow-hidden rounded-lg border border-input bg-card transition-colors outline-none',
+            'has-focus-visible:border-ring has-focus-visible:ring-2 has-focus-visible:ring-ring/60',
+            'data-[invalid=true]:border-destructive data-[invalid=true]:ring-2 data-[invalid=true]:ring-destructive/20 dark:data-[invalid=true]:ring-destructive/40',
             'data-[disabled=true]:bg-input/50 data-[disabled=true]:opacity-50 dark:data-[disabled=true]:bg-input/80',
             'data-[readonly=true]:has-focus-visible:border-input data-[readonly=true]:has-focus-visible:ring-0',
             'has-[textarea]:h-auto',

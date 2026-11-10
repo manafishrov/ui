@@ -49,7 +49,7 @@ export const NavigationMenuTrigger: Component<NavigationMenuPrimitive.TriggerPro
     <NavigationMenuPrimitive.Trigger
       data-slot='navigation-menu-trigger'
       class={cn(
-        'group h-9 px-4 py-2 text-sm font-medium inline-flex w-max items-center justify-center rounded-md bg-background transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-active:bg-accent/50 data-[state=open]:bg-accent/50',
+        'group h-9 pointer-coarse:h-11 px-4 py-2 text-sm font-medium inline-flex w-max items-center justify-center rounded-md bg-background transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-active:bg-accent/50 data-[state=open]:bg-accent/50',
         local.class,
       )}
       {...others}
@@ -69,7 +69,7 @@ export const NavigationMenuContent: Component<NavigationMenuPrimitive.ContentPro
     <NavigationMenuPrimitive.Content
       data-slot='navigation-menu-content'
       class={cn(
-        'p-4 shadow-md h-auto w-auto origin-top-left rounded-md bg-popover text-popover-foreground ring-1 ring-foreground/10 outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95',
+        'p-4 h-auto w-auto origin-top-left rounded-md bg-popover text-popover-foreground shadow-floating ring-1 ring-foreground/10 outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0  data-[state=open]:animate-in data-[state=open]:fade-in-0 ',
         'left-0 mt-1.5 absolute top-full min-w-[12rem]',
         local.class,
       )}
@@ -100,7 +100,7 @@ export const NavigationMenuArrow: Component<NavigationMenuPrimitive.ArrowProps> 
     <NavigationMenuPrimitive.Arrow
       data-slot='navigation-menu-arrow'
       class={cn(
-        'h-2 w-2 shadow-md relative top-[70%] rotate-45 rounded-tl-sm border-t border-l bg-border',
+        'h-2 w-2 relative top-[70%] rotate-45 rounded-tl-sm border-t border-l bg-border shadow-floating',
         local.class,
       )}
       {...others}
@@ -114,7 +114,7 @@ export const NavigationMenuViewport: Component<NavigationMenuPrimitive.ViewportP
     <NavigationMenuPrimitive.Viewport
       data-slot='navigation-menu-viewport'
       class={cn(
-        'origin-top-center mt-1.5 shadow-lg md:w-[var(--radix-navigation-menu-viewport-width)] relative h-[var(--radix-navigation-menu-viewport-height)] w-full overflow-hidden rounded-md border bg-popover text-popover-foreground data-[state=closed]:animate-out data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:zoom-in-90',
+        'origin-top-center mt-1.5 md:w-[var(--radix-navigation-menu-viewport-width)] relative h-[var(--radix-navigation-menu-viewport-height)] w-full overflow-hidden rounded-md border bg-popover text-popover-foreground shadow-dialog data-[state=closed]:animate-out  data-[state=open]:animate-in ',
         local.class,
       )}
       {...others}

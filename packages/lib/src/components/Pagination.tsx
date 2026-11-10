@@ -26,7 +26,7 @@ export const PaginationContent: Component<ComponentProps<'ul'>> = (props) => {
   return (
     <ul
       data-slot='pagination-content'
-      class={cn('gap-1 flex items-center', local.class)}
+      class={cn('gap-1 flex flex-wrap items-center justify-center', local.class)}
       {...others}
     />
   );
@@ -71,14 +71,14 @@ export const PaginationPrevious: Component<PaginationPrimitive.PrevTriggerProps>
           variant: 'ghost',
           size: 'default',
         }),
-        'gap-1 pl-2.5',
+        'gap-1 px-2.5 min-w-9 pointer-coarse:min-w-11',
         local.class,
       )}
     >
       {local.children ?? (
         <>
           <ChevronLeftIcon />
-          <span>{messages.ui_pagination_previous()}</span>
+          <span class='sm:not-sr-only sr-only'>{messages.ui_pagination_previous()}</span>
         </>
       )}
     </PaginationPrimitive.PrevTrigger>
@@ -97,13 +97,13 @@ export const PaginationNext: Component<PaginationPrimitive.NextTriggerProps> = (
           variant: 'ghost',
           size: 'default',
         }),
-        'gap-1 pr-2.5',
+        'gap-1 px-2.5 min-w-9 pointer-coarse:min-w-11',
         local.class,
       )}
     >
       {local.children ?? (
         <>
-          <span>{messages.ui_pagination_next()}</span>
+          <span class='sm:not-sr-only sr-only'>{messages.ui_pagination_next()}</span>
           <ChevronRightIcon />
         </>
       )}

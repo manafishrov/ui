@@ -26,7 +26,7 @@ export const PopoverContent: Component<PopoverPrimitive.ContentProps> = (props) 
     <PopoverPrimitive.Content
       data-slot='popover-content'
       class={cn(
-        'p-2.5 text-sm shadow-md w-72 relative isolate z-50 origin-(--transform-origin) transform-gpu rounded-lg border border-foreground/10 bg-popover text-popover-foreground duration-100 will-change-transform outline-none [--arrow-background:var(--popover)]',
+        'p-3 text-sm w-80 relative isolate z-50 max-w-[calc(100vw-2rem)] origin-(--transform-origin) transform-gpu rounded-lg border border-border bg-popover text-popover-foreground shadow-floating duration-100 will-change-transform outline-none [--arrow-background:var(--popover)]',
         "after:pointer-events-none after:absolute after:z-[60] after:rounded-full after:content-['']",
         'data-[placement^=bottom]:after:top-0 data-[placement^=bottom]:after:right-[0.17rem] data-[placement^=bottom]:after:left-[0.17rem] data-[placement^=bottom]:after:h-px data-[placement^=bottom]:after:bg-popover',
         'data-[placement^=top]:after:bottom-0 data-[placement^=top]:after:right-[0.17rem] data-[placement^=top]:after:left-[0.17rem] data-[placement^=top]:after:h-px data-[placement^=top]:after:bg-popover',
@@ -57,7 +57,7 @@ export const PopoverArrow: Component<PopoverPrimitive.ArrowProps> = (props) => {
       class={cn('z-50 [--arrow-size:10px]', local.class)}
       {...others}
     >
-      <PopoverPrimitive.ArrowTip class='rounded-[2px] border-t border-l border-foreground/10' />
+      <PopoverPrimitive.ArrowTip class='rounded-[2px] border-t border-l border-border' />
     </PopoverPrimitive.Arrow>
   );
 };
@@ -78,7 +78,7 @@ export const PopoverTitle: Component<PopoverPrimitive.TitleProps> = (props) => {
   return (
     <PopoverPrimitive.Title
       data-slot='popover-title'
-      class={cn('font-medium', local.class)}
+      class={cn('font-semibold leading-snug', local.class)}
       {...others}
     />
   );

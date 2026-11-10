@@ -12,6 +12,12 @@ import {
   PopoverTitle,
   PopoverDescription,
 } from '@manafishrov/ui/popover';
+import {
+  TextInput,
+  TextInputControl,
+  TextInputInput,
+  TextInputLabel,
+} from '@manafishrov/ui/text-input';
 import { H1, Lead } from '@manafishrov/ui/typography';
 import { createFileRoute } from '@tanstack/solid-router';
 
@@ -40,20 +46,20 @@ const PopoverDocPage: Component = () => (
             <PopoverDescription>Set the dimensions for the layer.</PopoverDescription>
           </PopoverHeader>
           <div class='gap-4 py-4 grid'>
-            <div class='gap-4 grid grid-cols-3 items-center'>
-              <span class='text-sm'>Width</span>
-              <input
-                class='h-9 px-3 py-1 text-sm shadow-sm col-span-2 flex w-full rounded-md border border-input bg-transparent transition-colors outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50'
-                value='100%'
-              />
-            </div>
+            <TextInput>
+              <TextInputLabel>Width</TextInputLabel>
+              <TextInputControl>
+                <TextInputInput value='100%' />
+              </TextInputControl>
+            </TextInput>
           </div>
           <PopoverCloseTrigger
             asChild={(props) => (
               <Button
                 variant='ghost'
                 size='icon'
-                class='right-4 top-4 h-6 w-6 absolute'
+                class='right-2 top-2 absolute'
+                aria-label='Close'
                 {...props()}
               >
                 ✕

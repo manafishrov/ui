@@ -6,7 +6,7 @@ export const H1: Component<ComponentProps<'h1'>> = (props) => {
   return (
     <h1
       class={cn(
-        'scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-5xl font-heading',
+        'scroll-m-20 text-2xl font-semibold leading-tight tracking-tight sm:text-3xl font-heading',
         local.class,
       )}
       {...others}
@@ -19,7 +19,7 @@ export const H2: Component<ComponentProps<'h2'>> = (props) => {
   return (
     <h2
       class={cn(
-        'scroll-m-20 pb-2 text-3xl font-semibold tracking-tight border-b font-heading',
+        'scroll-m-20 text-xl font-semibold leading-tight tracking-tight font-heading',
         local.class,
       )}
       {...others}
@@ -31,7 +31,7 @@ export const H3: Component<ComponentProps<'h3'>> = (props) => {
   const [local, others] = splitProps(props, ['class']);
   return (
     <h3
-      class={cn('scroll-m-20 text-2xl font-semibold tracking-tight font-heading', local.class)}
+      class={cn('scroll-m-20 text-base font-semibold leading-snug font-heading', local.class)}
       {...others}
     />
   );
@@ -41,7 +41,7 @@ export const H4: Component<ComponentProps<'h4'>> = (props) => {
   const [local, others] = splitProps(props, ['class']);
   return (
     <h4
-      class={cn('scroll-m-20 text-xl font-semibold tracking-tight font-heading', local.class)}
+      class={cn('scroll-m-20 text-base font-medium leading-snug font-heading', local.class)}
       {...others}
     />
   );
@@ -78,7 +78,9 @@ export const InlineCode: Component<ComponentProps<'code'>> = (props) => {
 
 export const Lead: Component<ComponentProps<'p'>> = (props) => {
   const [local, others] = splitProps(props, ['class']);
-  return <p class={cn('text-xl text-muted-foreground', local.class)} {...others} />;
+  return (
+    <p class={cn('text-base leading-relaxed text-muted-foreground', local.class)} {...others} />
+  );
 };
 
 export const Large: Component<ComponentProps<'div'>> = (props) => {
@@ -93,5 +95,5 @@ export const Small: Component<ComponentProps<'small'>> = (props) => {
 
 export const Muted: Component<ComponentProps<'p'>> = (props) => {
   const [local, others] = splitProps(props, ['class']);
-  return <p class={cn('text-sm text-muted-foreground', local.class)} {...others} />;
+  return <p class={cn('text-sm leading-relaxed text-muted-foreground', local.class)} {...others} />;
 };

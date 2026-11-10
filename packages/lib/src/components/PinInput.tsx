@@ -46,7 +46,7 @@ export const PinInputGroup: Component<ComponentProps<'div'>> = (props) => {
     <div
       data-slot='pin-input-group'
       class={cn(
-        'flex items-center group-data-invalid/pin-input:border-destructive group-data-invalid/pin-input:ring-[3px] group-data-invalid/pin-input:ring-destructive/20 dark:group-data-invalid/pin-input:ring-destructive/40',
+        'flex items-center group-data-invalid/pin-input:border-destructive group-data-invalid/pin-input:ring-2 group-data-invalid/pin-input:ring-destructive/20 dark:group-data-invalid/pin-input:ring-destructive/40',
         'group-data-disabled/pin-input:opacity-50',
         local.class,
       )}
@@ -60,8 +60,8 @@ export const PinInputInput: Component<PrimitivePinInput.InputProps> = (props) =>
   return (
     <PrimitivePinInput.Input
       class={cn(
-        'h-10 w-10 text-sm relative flex items-center justify-center border-y border-r border-input bg-transparent text-center transition-colors outline-none selection:bg-primary selection:text-primary-foreground placeholder:text-muted-foreground first:rounded-l-md first:border-l last:rounded-r-md dark:bg-input/30',
-        'focus-visible:z-10 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50',
+        'size-10 pointer-coarse:size-11 text-base relative flex items-center justify-center border-y border-r border-input bg-card text-center font-sans tabular-nums transition-colors outline-none selection:bg-primary selection:text-primary-foreground placeholder:text-muted-foreground first:rounded-l-md first:border-l last:rounded-r-md',
+        'focus-visible:z-10 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/60',
         'data-[invalid=true]:border-destructive data-[invalid=true]:ring-2 data-[invalid=true]:ring-destructive/20 dark:data-[invalid=true]:ring-destructive/40',
         'disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 data-[readonly=true]:cursor-default',
         'data-[readonly=true]:focus-visible:border-input data-[readonly=true]:focus-visible:ring-0',

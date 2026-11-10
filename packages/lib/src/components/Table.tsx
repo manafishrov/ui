@@ -7,7 +7,7 @@ export const Table: Component<ComponentProps<'table'>> = (props) => {
     <div data-slot='table-container' class='relative w-full overflow-x-auto'>
       <table
         data-slot='table'
-        class={cn('text-sm w-full caption-bottom', local.class)}
+        class={cn('text-sm w-full caption-bottom tabular-nums', local.class)}
         {...others}
       />
     </div>
@@ -61,7 +61,7 @@ export const TableHead: Component<ComponentProps<'th'>> = (props) => {
     <th
       data-slot='table-head'
       class={cn(
-        'h-10 px-2 font-medium [&:has([role=checkbox])]:pr-0 text-left align-middle whitespace-nowrap text-foreground',
+        'h-10 px-2 font-medium [&:has([role=checkbox])]:pr-0 text-left align-middle whitespace-nowrap text-muted-foreground',
         local.class,
       )}
       {...others}

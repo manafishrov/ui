@@ -11,9 +11,9 @@ export const InputGroup: Component<ComponentProps<'div'>> = (props) => {
       data-slot='input-group'
       role='group'
       class={cn(
-        'group/input-group min-w-0 h-8 relative flex w-full items-center rounded-lg border border-input transition-colors outline-none dark:bg-input/30',
-        'has-focus-visible:border-ring has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50',
-        'has-data-[invalid=true]:border-destructive has-data-[invalid=true]:ring-[3px] has-data-[invalid=true]:ring-destructive/20 dark:has-data-[invalid=true]:ring-destructive/40',
+        'group/input-group min-w-0 h-9 pointer-coarse:h-11 relative flex w-full items-center rounded-lg border border-input bg-card transition-colors outline-none',
+        'has-focus-visible:border-ring has-focus-visible:ring-2 has-focus-visible:ring-ring/60',
+        'has-data-[invalid=true]:border-destructive has-data-[invalid=true]:ring-2 has-data-[invalid=true]:ring-destructive/20 dark:has-data-[invalid=true]:ring-destructive/40',
         'has-disabled:bg-input/50 has-disabled:opacity-50 dark:has-disabled:bg-input/80',
         'has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col',
         'has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col',

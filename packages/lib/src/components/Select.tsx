@@ -66,8 +66,8 @@ const SelectTabs = <TItem extends { value: string; label: string }>(
               aria-selected={isActive()}
               data-state={isActive() ? 'active' : 'inactive'}
               class={cn(
-                'h-8 px-3 text-sm rounded-sm transition-colors',
-                'data-[state=active]:shadow-sm data-[state=active]:bg-background data-[state=active]:text-foreground',
+                'h-9 pointer-coarse:h-11 px-3 text-sm rounded-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                'data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-none',
                 'data-[state=inactive]:text-muted-foreground hover:data-[state=inactive]:text-foreground',
                 'disabled:pointer-events-none disabled:opacity-50',
               )}
@@ -160,10 +160,10 @@ export const SelectTrigger: Component<
       data-slot='select-trigger'
       data-size={size}
       class={cn(
-        'px-2.5 text-sm *:data-[slot=select-value]:gap-1.5 [&_svg:not([class*="size-"])]:size-4 gap-1.5 min-w-0 shadow-xs flex w-full items-center justify-between rounded-lg border border-input bg-transparent whitespace-nowrap transition-[color,box-shadow] outline-none select-none disabled:cursor-not-allowed disabled:opacity-50 data-placeholder-shown:text-muted-foreground *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center dark:bg-input/30 dark:hover:bg-input/50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*="size-"])]:text-muted-foreground',
-        'data-[size=default]:h-8 data-[size=sm]:h-7 data-[size=sm]:rounded-[min(var(--radius-md),10px)]',
-        'focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 data-[focus-visible]:border-ring data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring/50',
-        'data-[invalid=true]:border-destructive data-[invalid=true]:ring-[3px] data-[invalid=true]:ring-destructive/20 dark:data-[invalid=true]:ring-destructive/40',
+        'px-2.5 text-sm *:data-[slot=select-value]:gap-1.5 [&_svg:not([class*="size-"])]:size-4 gap-1.5 min-w-0 flex w-full items-center justify-between rounded-lg border border-input bg-card whitespace-nowrap shadow-none transition-[color,box-shadow] outline-none select-none hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50 data-placeholder-shown:text-muted-foreground *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*="size-"])]:text-muted-foreground',
+        'data-[size=default]:h-9 data-[size=sm]:h-8 pointer-coarse:min-h-11 data-[size=sm]:rounded-[min(var(--radius-md),10px)]',
+        'focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/60 data-[focus-visible]:border-ring data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring/60',
+        'data-[invalid=true]:border-destructive data-[invalid=true]:ring-2 data-[invalid=true]:ring-destructive/20 dark:data-[invalid=true]:ring-destructive/40',
         'data-[disabled=true]:bg-input/50 data-[disabled=true]:opacity-50 dark:data-[disabled=true]:bg-input/80',
         'data-[readonly=true]:cursor-default data-[readonly=true]:focus-visible:border-input data-[readonly=true]:focus-visible:ring-0 data-[readonly=true]:data-[focus-visible]:border-input data-[readonly=true]:data-[focus-visible]:ring-0',
         local.class,
@@ -210,7 +210,7 @@ export const SelectClearTrigger: Component<SelectPrimitive.ClearTriggerProps> = 
   return (
     <SelectPrimitive.ClearTrigger
       class={cn(
-        'p-0.5 rounded-[4px] text-muted-foreground transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none',
+        'p-0.5 rounded-[4px] text-muted-foreground transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:outline-none',
         local.class,
       )}
       onClick={(event: MouseEvent & { currentTarget: HTMLButtonElement; target: Element }) => {
@@ -242,8 +242,8 @@ export const SelectContent: Component<SelectPrimitive.ContentProps> = (props) =>
     <SelectPrimitive.Content
       data-slot='select-content'
       class={cn(
-        'shadow-md relative isolate z-50 max-h-(--available-height) w-(--reference-width) min-w-[8rem] origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-md border border-input bg-popover text-popover-foreground duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95',
-        'outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 data-[focus-visible]:border-ring data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring/50',
+        'relative isolate z-50 max-h-(--available-height) w-(--reference-width) min-w-[8rem] origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-md border border-input bg-popover text-popover-foreground shadow-floating duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0  data-[state=open]:animate-in data-[state=open]:fade-in-0 ',
+        'outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/60 data-[focus-visible]:border-ring data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring/60',
         local.class,
       )}
       {...others}
@@ -268,7 +268,7 @@ export const SelectItem: Component<SelectPrimitive.ItemProps> = (props) => {
     <SelectPrimitive.Item
       data-slot='select-item'
       class={cn(
-        "gap-2 py-1.5 pr-8 pl-2 text-sm [&_svg:not([class*='size-'])]:size-4 *:[span]:last:gap-2 relative flex w-full cursor-default items-center rounded-sm outline-hidden select-none data-disabled:pointer-events-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 *:[span]:last:flex *:[span]:last:items-center",
+        "min-h-8 pointer-coarse:min-h-11 gap-2 py-1.5 pr-8 pl-2 text-sm [&_svg:not([class*='size-'])]:size-4 *:[span]:last:gap-2 relative flex w-full cursor-default items-center rounded-sm outline-hidden select-none data-disabled:pointer-events-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 *:[span]:last:flex *:[span]:last:items-center",
         local.class,
       )}
       {...others}

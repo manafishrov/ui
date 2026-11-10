@@ -14,7 +14,7 @@ export const Card: Component<CardProps> = (props) => {
       data-slot='card'
       data-size={local.size ?? 'default'}
       class={cn(
-        'gap-4 py-4 text-sm group/card flex flex-col overflow-hidden rounded-xl bg-card text-card-foreground ring-1 ring-foreground/10',
+        'gap-4 py-4 text-sm group/card flex flex-col overflow-hidden rounded-xl bg-card text-card-foreground ring-1 ring-border',
         'has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0',
         'data-[size=sm]:gap-3 data-[size=sm]:py-3 data-[size=sm]:has-data-[slot=card-footer]:pb-0',
         '*:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl',
@@ -45,7 +45,7 @@ export const CardTitle: Component<ComponentProps<'div'>> = (props) => {
     <div
       data-slot='card-title'
       class={cn(
-        'text-base font-medium leading-snug group-data-[size=sm]/card:text-sm',
+        'text-base font-semibold leading-snug group-data-[size=sm]/card:text-sm',
         local.class,
       )}
       {...others}
@@ -58,7 +58,7 @@ export const CardDescription: Component<ComponentProps<'p'>> = (props) => {
   return (
     <p
       data-slot='card-description'
-      class={cn('text-sm text-muted-foreground', local.class)}
+      class={cn('text-sm leading-relaxed text-muted-foreground', local.class)}
       {...others}
     />
   );

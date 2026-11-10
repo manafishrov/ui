@@ -19,7 +19,7 @@ const CarouselDocPage: Component = () => (
       <Lead>{m.docs_component_carousel_description()}</Lead>
     </div>
 
-    <div class='max-w-xs mx-auto w-full'>
+    <div class='max-w-md px-12 mx-auto w-full'>
       <Carousel slideCount={3}>
         <CarouselContent>
           <CarouselItem index={0} class='basis-full'>

@@ -11,7 +11,7 @@ export const Checkbox: Component<CheckboxPrimitive.RootProps> = (props) => {
   return (
     <CheckboxPrimitive.Root
       class={cn(
-        'group/checkbox gap-2 relative flex w-fit items-center transition-none outline-none data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-50 data-[readonly=true]:cursor-default',
+        'group/checkbox min-h-6 pointer-coarse:min-h-11 gap-2.5 relative flex w-fit items-center transition-none outline-none data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-50 data-[readonly=true]:cursor-default',
         local.class,
       )}
       {...others}
@@ -29,12 +29,12 @@ export const CheckboxControl: Component<CheckboxPrimitive.ControlProps> = (props
     <CheckboxPrimitive.Control
       data-slot='checkbox'
       class={cn(
-        'peer size-4 shadow-xs relative flex shrink-0 items-center justify-center rounded-[4px] border border-input text-current transition-colors outline-none',
+        'peer size-4 relative flex shrink-0 items-center justify-center rounded-[4px] border border-input text-current shadow-none transition-colors outline-none',
         'after:-inset-y-2 after:-inset-x-3 after:absolute',
-        'data-[focus-visible]:border-ring data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring/50',
-        'group-data-[focus-visible]/checkbox:border-ring group-data-[focus-visible]/checkbox:ring-[3px] group-data-[focus-visible]/checkbox:ring-ring/50',
-        'group-has-focus-visible/checkbox:border-ring group-has-focus-visible/checkbox:ring-[3px] group-has-focus-visible/checkbox:ring-ring/50',
-        'data-[invalid=true]:border-destructive data-[invalid=true]:ring-[3px] data-[invalid=true]:ring-destructive/20 dark:data-[invalid=true]:border-destructive/50',
+        'data-[focus-visible]:border-ring data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring/60',
+        'group-data-[focus-visible]/checkbox:border-ring group-data-[focus-visible]/checkbox:ring-2 group-data-[focus-visible]/checkbox:ring-ring/60',
+        'group-has-focus-visible/checkbox:border-ring group-has-focus-visible/checkbox:ring-2 group-has-focus-visible/checkbox:ring-ring/60',
+        'data-[invalid=true]:border-destructive data-[invalid=true]:ring-2 data-[invalid=true]:ring-destructive/20 dark:data-[invalid=true]:border-destructive/50',
         'data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground',
         'data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary data-[state=indeterminate]:text-primary-foreground',
         'data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-50',
@@ -69,7 +69,7 @@ export const CheckboxLabel: Component<CheckboxPrimitive.LabelProps> = (props) =>
   return (
     <CheckboxPrimitive.Label
       class={cn(
-        'text-sm font-medium leading-none select-none',
+        'text-sm font-medium leading-snug select-none',
         'data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-70',
         local.class,
       )}

@@ -36,9 +36,9 @@ const ToastIcon: Component<{ type: ToastOptions['type'] }> = (props) => (
 const ToastItem: Component<{ toast: Accessor<ToastOptions> }> = (props) => (
   <Toast.Root
     class={cn(
-      'group gap-2 px-4 py-3.5 shadow-lg min-w-80 ease-in-out pointer-events-auto relative flex w-full items-center rounded-xl border bg-popover',
+      'group gap-2 px-4 py-3.5 min-w-80 ease-in-out pointer-events-auto relative flex w-full items-center rounded-xl border bg-popover shadow-dialog',
       'border-border text-popover-foreground',
-      'outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50',
+      'outline-none focus-visible:ring-2 focus-visible:ring-ring/60',
     )}
   >
     <ToastIcon type={props.toast().type} />

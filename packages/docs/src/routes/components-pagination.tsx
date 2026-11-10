@@ -21,7 +21,7 @@ const PaginationDocPage: Component = () => (
       <Lead>{m.docs_component_pagination_description()}</Lead>
     </div>
 
-    <Pagination count={100} pageSize={10} siblingCount={1}>
+    <Pagination count={100} pageSize={10} siblingCount={0}>
       <PaginationContext>
         {(api) => (
           <PaginationContent>

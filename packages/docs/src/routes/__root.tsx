@@ -23,10 +23,10 @@ const RootComponent: Component = () => (
       <LocaleProvider locale={getLocale()}>
         <ScrollArea class='relative size-full'>
           <ScrollAreaViewport tabIndex={-1}>
-            <ScrollAreaContent>
+            <ScrollAreaContent class='w-full' style={{ 'min-width': '0' }}>
               <div class='flex size-full flex-col'>
                 <Header />
-                <main class='px-4 py-8 container mx-auto flex-1'>
+                <main class='px-4 py-8 sm:px-6 sm:py-12 max-w-6xl container mx-auto flex-1'>
                   <Outlet />
                 </main>
               </div>

@@ -31,9 +31,8 @@ when adding components — don't reinvent behaviour that already exists:
 - **`@tanstack/solid-router`** — backs the `link` export.
 - **`unplugin-icons` + `@iconify-json/material-symbols`** — icon set used
   across components.
-- **Fonts**: `@fontsource-variable/google-sans-{code,flex}`,
-  `@fontsource/chakra-petch`, `@fontsource/rajdhani` — exposed through
-  `theme.css`.
+- **Fonts**: self-hosted through `theme.css`. Before changing typefaces or their
+  roles, read the design foundations in `README.md`, including the Manafish wordmark.
 - **`packages/lib/src/primitives/`** — internal building blocks shared
   across components. New cross-component logic belongs here, not duplicated
   in component files. `fieldErrors.ts` normalizes unknown validator output to

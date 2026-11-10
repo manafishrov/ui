@@ -4,16 +4,16 @@ import { createContext, useContext, type Component, splitProps } from 'solid-js'
 import { cn, tv, type VariantProps } from 'tailwind-variants';
 
 export const toggleVariants = tv({
-  base: 'gap-1 text-sm font-medium [&_svg:not([class*="size-"])]:size-4 group/toggle inline-flex items-center justify-center rounded-lg whitespace-nowrap transition-all outline-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 data-pressed:bg-muted data-[invalid=true]:border-destructive data-[invalid=true]:ring-destructive/20 data-[state=on]:bg-muted dark:data-[invalid=true]:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0',
+  base: 'gap-1 text-sm font-medium [&_svg:not([class*="size-"])]:size-4 group/toggle inline-flex items-center justify-center rounded-lg whitespace-nowrap transition-all outline-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/60 disabled:pointer-events-none disabled:opacity-50 data-pressed:bg-accent data-pressed:text-accent-foreground data-[invalid=true]:border-destructive data-[invalid=true]:ring-destructive/20 data-[state=on]:bg-accent data-[state=on]:text-accent-foreground dark:data-[invalid=true]:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0',
   variants: {
     variant: {
       default: 'bg-transparent',
       outline: 'border border-input bg-transparent hover:bg-muted',
     },
     size: {
-      default: 'h-8 min-w-8 px-2',
-      sm: 'h-7 min-w-7 px-1.5 rounded-[min(var(--radius-md),12px)] text-[0.8rem]',
-      lg: 'h-9 min-w-9 px-2.5',
+      default: 'h-9 min-w-9 pointer-coarse:h-11 pointer-coarse:min-w-11 px-2.5',
+      sm: 'h-8 min-w-8 pointer-coarse:h-11 pointer-coarse:min-w-11 px-1.5 rounded-[min(var(--radius-md),12px)] text-[0.8rem]',
+      lg: 'h-11 min-w-11 px-3',
     },
   },
   defaultVariants: {
