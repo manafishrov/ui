@@ -14,7 +14,7 @@ export const Card: Component<CardProps> = (props) => {
       data-slot='card'
       data-size={local.size ?? 'default'}
       class={cn(
-        'gap-4 py-4 text-sm group/card flex flex-col overflow-hidden rounded-xl bg-card text-card-foreground ring-1 ring-border',
+        'gap-4 py-4 text-sm group/card @container/card flex flex-col overflow-hidden rounded-xl bg-card text-card-foreground ring-1 ring-border',
         'has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0',
         'data-[size=sm]:gap-3 data-[size=sm]:py-3 data-[size=sm]:has-data-[slot=card-footer]:pb-0',
         '*:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl',
@@ -31,7 +31,7 @@ export const CardHeader: Component<ComponentProps<'div'>> = (props) => {
     <div
       data-slot='card-header'
       class={cn(
-        'gap-1 px-4 group-data-[size=sm]/card:px-3 [.border-b]:pb-4 group-data-[size=sm]/card:[.border-b]:pb-3 group/card-header has-data-[slot=card-description]grid-rows-[auto_auto] @container/card-header grid auto-rows-min items-start rounded-t-xl has-data-[slot=card-action]:grid-cols-[1fr_auto]',
+        'gap-1 px-4 group-data-[size=sm]/card:px-3 [.border-b]:pb-4 group-data-[size=sm]/card:[.border-b]:pb-3 group/card-header has-data-[slot=card-description]grid-rows-[auto_auto] @sm/card:has-data-[slot=card-action]:grid-cols-[1fr_auto] @container/card-header grid auto-rows-min items-start rounded-t-xl',
         local.class,
       )}
       {...others}
@@ -69,7 +69,11 @@ export const CardAction: Component<ComponentProps<'div'>> = (props) => {
   return (
     <div
       data-slot='card-action'
-      class={cn('col-start-2 row-span-2 row-start-1 self-start justify-self-end', local.class)}
+      class={cn(
+        // Actions sit beside the title when the card has room, and below it otherwise.
+        'mt-2 @sm/card:col-start-2 @sm/card:row-span-2 @sm/card:row-start-1 @sm/card:mt-0 @sm/card:self-start @sm/card:justify-self-end justify-self-start',
+        local.class,
+      )}
       {...others}
     />
   );
