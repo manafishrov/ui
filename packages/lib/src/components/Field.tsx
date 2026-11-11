@@ -261,7 +261,8 @@ export const FieldError: Component<FieldErrorProps> = (props) => {
   const uniqueErrors = createMemo(() => fieldErrorMessages(local.errors));
 
   return (
-    <div class='mt-[3px] flex min-h-[0.875rem] flex-col justify-start'>
+    // Takes space only when there is an error, so valid forms stay compact.
+    <div class='mt-1 flex flex-col justify-start empty:hidden'>
       <PrimitiveField.ErrorText
         data-slot='field-error'
         class={cn('font-medium text-sm leading-snug text-destructive', local.class)}
