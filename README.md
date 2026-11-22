@@ -68,7 +68,8 @@ Use semantic utilities so interfaces retain their meaning across themes:
 `success`, `warning`, `info` and `destructive` also have matching
 `*-foreground` tokens for filled status surfaces. Pair status colors with text
 or icons; color alone does not explain a condition. Camera instrument colors
-stay dark in either theme so labels remain legible over the scene.
+follow the theme: opaque light panels with dark text in light, dark panels in dark,
+so labels remain legible over the scene in both.
 
 Use `tabular-nums` with the interface face for measured values. Keep units and labels visually
 separate from the value, and show unavailable data explicitly rather than as
