@@ -1,9 +1,8 @@
 {
   "docs_foundations_title": "Manafish-grunnlag",
-  "docs_foundations_description": "Felles typografi, instrumentflater og kontroller for Manafish-appen.",
+  "docs_foundations_description": "Felles typografi, statusfarger og kontroller for Manafish-grensesnitt.",
   "docs_foundations_type": "Typografiprøve",
-  "docs_foundations_type_description": "Geist for grensesnittet, navnet og avlesningene. Geist Mono for kode, logger og tastaturtaster.",
-  "docs_foundations_value_label": "Dybde · eksempelverdi",
+  "docs_foundations_type_description": "Geist for grensesnittet, navnet og tallene. Geist Mono for kode, logger og tastaturtaster.",
   "docs_foundations_status": "Statusspråk",
   "docs_foundations_status_description": "Kombiner hver farge med en etikett eller et ikon. Dette er designprøver, ikke fartøystatus.",
   "docs_foundations_normal": "Normal",
@@ -97,10 +96,5 @@
   "docs_example_states": "Tilstander",
   "docs_example_linear": "Lineær",
   "docs_example_circular": "Sirkulær",
-  "docs_component_sidebar_description": "En sammenleggbar sidefelt med menyer, grupper, overskrifter og bunntekster.",
-  "docs_foundations_target": "Måldybde",
-  "docs_foundations_depth": "Dybde",
-  "docs_foundations_temperature": "Temperatur",
-  "docs_foundations_stale": "Utdatert",
-  "docs_foundations_unavailable": "I/T"
+  "docs_component_sidebar_description": "En sammenleggbar sidefelt med menyer, grupper, overskrifter og bunntekster."
 }

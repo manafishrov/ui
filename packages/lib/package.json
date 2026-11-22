@@ -232,11 +232,7 @@
       "types": "./dist/components/Typography.d.ts",
       "import": "./dist/components/Typography.js"
     },
-    "./theme": "./dist/theme.css",
-    "./measurement": {
-      "types": "./dist/components/Measurement.d.ts",
-      "import": "./dist/components/Measurement.js"
-    }
+    "./theme": "./dist/theme.css"
   },
   "publishConfig": {
     "access": "public"

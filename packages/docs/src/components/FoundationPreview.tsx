@@ -1,5 +1,4 @@
 import { Button } from '@manafishrov/ui/button';
-import { Measurement } from '@manafishrov/ui/measurement';
 import {
   NumberInput,
   NumberInputControl,
@@ -84,42 +83,21 @@ const ControlSpecimen: Component<SpecimenScaleProps> = (props) => {
 };
 
 const SCALE_PERCENT = 100;
-const MeasurementSpecimen: Component<{ scale: string }> = (props) => (
+/** Each face in the role it has: interface and wordmark, numerals, then code. */
+const TypeSpecimen: Component<{ scale: string }> = (props) => (
   <section class='p-5 space-y-4 sm:p-6'>
     <div class='space-y-2'>
       <H3>{m.docs_foundations_type()}</H3>
       <Muted>{m.docs_foundations_type_description()}</Muted>
     </div>
-    <div class='p-4 rounded-lg bg-instrument text-instrument-foreground [--measurement-muted:var(--instrument-muted)]'>
-      <p class='mb-3 text-xs text-instrument-muted'>{m.docs_foundations_value_label()}</p>
-      <div
-        class='w-44 max-w-full divide-y divide-instrument-border'
-        style={{ '--measurement-scale': (Number(props.scale) || SCALE_PERCENT) / SCALE_PERCENT }}
-      >
-        <Measurement
-          class='py-2'
-          label={m.docs_foundations_target()}
-          value='12.0'
-          unit='m'
-          emphasis='target'
-        />
-        <Measurement
-          class='py-2'
-          label={m.docs_foundations_depth()}
-          value='12.4'
-          unit='m'
-          emphasis='primary'
-        />
-        <Measurement class='py-2' label={m.docs_foundations_temperature()} value='9.2' unit='°C' />
-        <Measurement class='py-2' label='T1' value='1200' unit='rpm' emphasis='tertiary' />
-        <Measurement class='py-2' label='T2' value={m.docs_foundations_stale()} state='stale' />
-        <Measurement
-          class='py-2'
-          label='T3'
-          value={m.docs_foundations_unavailable()}
-          state='unavailable'
-        />
-      </div>
+    <div
+      class='p-4 space-y-2 rounded-lg bg-card text-card-foreground'
+      style={{ 'font-size': `${Number(props.scale) || SCALE_PERCENT}%` }}
+    >
+      <p class='font-semibold tracking-tight leading-tight font-branding text-[1.75em]'>Manafish</p>
+      <p class='text-[1em]'>{m.docs_foundations_title()}</p>
+      <p class='font-medium text-[1.25em] tabular-nums'>0123456789</p>
+      <p class='font-mono text-[0.8125em] text-muted-foreground'>bun add @manafishrov/ui</p>
     </div>
   </section>
 );
@@ -134,7 +112,7 @@ export const FoundationPreview: Component = () => {
       </div>
       <div class='lg:grid-cols-2 grid overflow-hidden rounded-lg border'>
         <div class='lg:border-r lg:border-b-0 divide-y border-b'>
-          <MeasurementSpecimen scale={scale()} />
+          <TypeSpecimen scale={scale()} />
           <section class='p-5 space-y-4 sm:p-6'>
             <div class='space-y-2'>
               <H3>{m.docs_foundations_status()}</H3>

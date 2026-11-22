@@ -1,9 +1,8 @@
 {
   "docs_foundations_title": "Manafish foundations",
-  "docs_foundations_description": "Shared type, instrument surfaces and controls for the Manafish app.",
+  "docs_foundations_description": "Shared type, status colours and controls for Manafish interfaces.",
   "docs_foundations_type": "Typography specimen",
-  "docs_foundations_type_description": "Geist for the interface, wordmark and readings. Geist Mono for code, logs and keyboard keys.",
-  "docs_foundations_value_label": "Depth · example value",
+  "docs_foundations_type_description": "Geist for the interface, wordmark and numerals. Geist Mono for code, logs and keyboard keys.",
   "docs_foundations_status": "Status language",
   "docs_foundations_status_description": "Pair each color with a label or icon. These are design specimens, not vehicle status.",
   "docs_foundations_normal": "Normal",
@@ -98,10 +97,5 @@
   "docs_example_states": "States",
   "docs_example_linear": "Linear",
   "docs_example_circular": "Circular",
-  "docs_component_sidebar_description": "A collapsible sidebar with menus, groups, headers, and footers.",
-  "docs_foundations_target": "Target",
-  "docs_foundations_depth": "Depth",
-  "docs_foundations_temperature": "Temperature",
-  "docs_foundations_stale": "Stale",
-  "docs_foundations_unavailable": "N/A"
+  "docs_component_sidebar_description": "A collapsible sidebar with menus, groups, headers, and footers."
 }
