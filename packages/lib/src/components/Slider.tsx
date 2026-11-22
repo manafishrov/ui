@@ -45,7 +45,7 @@ export const SliderControl: Component<SliderPrimitive.ControlProps> = (props) =>
   return (
     <SliderPrimitive.Control
       class={cn(
-        'data-[orientation=vertical]:min-h-40 pointer-coarse:min-h-11 relative flex w-full touch-none items-center select-none data-[disabled=true]:opacity-50 data-[orientation=vertical]:h-full data-[orientation=vertical]:w-auto data-[orientation=vertical]:flex-col',
+        'data-[orientation=vertical]:min-h-40 data-[orientation=horizontal]:min-h-5 pointer-coarse:min-h-11 relative flex w-full touch-none items-center select-none data-[disabled=true]:opacity-50 data-[orientation=vertical]:h-full data-[orientation=vertical]:w-auto data-[orientation=vertical]:flex-col',
         local.class,
       )}
       {...others}
@@ -100,7 +100,13 @@ export const SliderThumb: Component<SliderPrimitive.ThumbProps> = (props) => {
 
 export const SliderMarkerGroup: Component<SliderPrimitive.MarkerGroupProps> = (props) => {
   const [local, others] = splitProps(props, ['class']);
-  return <SliderPrimitive.MarkerGroup class={cn('mt-2 mb-2', local.class)} {...others} />;
+  // Marks are positioned absolutely, so the group reserves their line of text.
+  return (
+    <SliderPrimitive.MarkerGroup
+      class={cn('mt-1 mb-2 data-[orientation=horizontal]:h-4', local.class)}
+      {...others}
+    />
+  );
 };
 
 export const SliderMarker: Component<SliderPrimitive.MarkerProps> = (props) => {
