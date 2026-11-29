@@ -45,7 +45,7 @@ export const SliderControl: Component<SliderPrimitive.ControlProps> = (props) =>
   return (
     <SliderPrimitive.Control
       class={cn(
-        'data-[orientation=vertical]:min-h-40 data-[orientation=horizontal]:min-h-5 pointer-coarse:min-h-11 relative flex w-full touch-none items-center select-none data-[disabled=true]:opacity-50 data-[orientation=vertical]:h-full data-[orientation=vertical]:w-auto data-[orientation=vertical]:flex-col',
+        'min-h-5 data-[orientation=vertical]:min-h-40 pointer-coarse:min-h-11 relative flex w-full touch-none items-center select-none data-[disabled=true]:opacity-50 data-[orientation=vertical]:h-full data-[orientation=vertical]:w-auto data-[orientation=vertical]:flex-col',
         local.class,
       )}
       {...others}

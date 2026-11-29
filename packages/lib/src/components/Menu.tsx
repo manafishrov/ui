@@ -26,7 +26,7 @@ export const MenuContent: Component<MenuPrimitive.ContentProps> = (props) => {
     <MenuPrimitive.Content
       data-slot='menu-content'
       class={cn(
-        'min-w-32 p-1 isolate overflow-hidden rounded-md border bg-popover text-popover-foreground shadow-floating outline-none',
+        'min-w-32 p-1 isolate max-h-(--available-height) overflow-x-hidden overflow-y-auto rounded-md border bg-popover text-popover-foreground shadow-floating outline-none',
         'data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0  data-[state=open]:animate-in data-[state=open]:fade-in-0 ',
         local.class,
       )}
