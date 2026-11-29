@@ -10,6 +10,7 @@ export const NumberInput: Component<PrimitiveNumberInput.RootProps> = (props) =>
   const [local, others] = splitProps(props, ['class']);
   return (
     <PrimitiveNumberInput.Root
+      data-slot='number-input'
       class={cn('group/number-input flex w-full flex-col', local.class)}
       {...others}
     />
