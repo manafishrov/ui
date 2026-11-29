@@ -14,6 +14,12 @@ import {
   SheetTitle,
   SheetDescription,
 } from '@manafishrov/ui/sheet';
+import {
+  TextInput,
+  TextInputControl,
+  TextInputInput,
+  TextInputLabel,
+} from '@manafishrov/ui/text-input';
 import { H1, Lead } from '@manafishrov/ui/typography';
 import { createFileRoute } from '@tanstack/solid-router';
 
@@ -28,13 +34,12 @@ const SheetExampleContent: Component = () => (
       </SheetDescription>
     </SheetHeader>
     <div class='gap-4 py-4 grid'>
-      <div class='gap-4 grid grid-cols-4 items-center'>
-        <span class='text-sm text-right'>Name</span>
-        <input
-          class='h-9 px-3 py-1 text-sm shadow-sm col-span-3 flex w-full rounded-md border border-input bg-transparent transition-colors outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50'
-          value='Pedro Duarte'
-        />
-      </div>
+      <TextInput>
+        <TextInputLabel>Name</TextInputLabel>
+        <TextInputControl>
+          <TextInputInput value='Pedro Duarte' />
+        </TextInputControl>
+      </TextInput>
     </div>
     <SheetFooter>
       <SheetCloseTrigger
@@ -48,7 +53,13 @@ const SheetExampleContent: Component = () => (
     </SheetFooter>
     <SheetCloseButton
       asChild={(props) => (
-        <Button variant='ghost' size='icon' class='right-4 top-4 h-6 w-6 absolute' {...props()}>
+        <Button
+          variant='ghost'
+          size='icon'
+          class='right-2 top-2 absolute'
+          aria-label='Close'
+          {...props()}
+        >
           ✕
         </Button>
       )}

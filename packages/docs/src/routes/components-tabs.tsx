@@ -13,7 +13,7 @@ const TabsDocPage: Component = () => (
       <Lead>{m.docs_component_tabs_description()}</Lead>
     </div>
 
-    <Tabs defaultValue='account' class='w-[24rem]'>
+    <Tabs defaultValue='account' class='max-w-96 w-full'>
       <TabsList class='grid w-full grid-cols-2'>
         <TabsTrigger value='account'>Account</TabsTrigger>
         <TabsTrigger value='password'>Password</TabsTrigger>

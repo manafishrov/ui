@@ -36,6 +36,52 @@ function App() {
 }
 ```
 
+## Design foundations
+
+Manafish uses neutral grey surfaces, one blue accent and quiet controls. Geist
+covers the interface, headings, wordmark and measured values. Geist Mono is reserved for code, logs, identifiers and keyboard keys.
+Both families ship as local assets. `font-heading` and `font-branding` use the
+same sans face, so consumers inherit the complete visual system.
+
+Fields and buttons share a four-pixel radius and a two-pixel focus ring.
+Controls sit flat on their surface; `shadow-floating` separates menus and
+popovers, while `shadow-dialog` separates dialogs and sheets. Selected states
+use a surface or a clear baseline, rather than decorative motion.
+
+Use semantic utilities so interfaces retain their meaning across themes:
+
+| Role              | Utilities                            |
+| ----------------- | ------------------------------------ |
+| Main content      | `bg-background text-foreground`      |
+| Raised content    | `bg-card text-card-foreground`       |
+| Floating controls | `bg-popover text-popover-foreground` |
+| Main action       | `bg-primary text-primary-foreground` |
+| Secondary labels  | `text-muted-foreground`              |
+| Routine status    | `text-foreground`                    |
+| Caution           | `text-warning`                       |
+| Urgent status     | `text-destructive`                   |
+| Information       | `text-info`                          |
+
+`success`, `warning`, `info` and `destructive` also have matching
+`*-foreground` tokens for filled status surfaces. Pair status colors with text
+or icons; color alone does not explain a condition.
+
+Use `tabular-nums` with the interface face for measured values. Keep units and labels visually
+separate from the value, and show unavailable data explicitly rather than as
+zero. The typography components use a compact heading scale suitable for
+settings and short landscape screens. Containers add separators where useful;
+headings do not add a border themselves.
+
+Buttons, inputs, menu items, tabs and navigation retain compact pointer sizing
+and expand their main controls to at least 44px with `pointer-coarse` utilities.
+Consumer classes can override these defaults. Check custom compositions on
+touch devices, especially inline actions and multi-control fields. Components
+retain Ark's focus and keyboard behavior. Theme animations honor the operating
+system's reduced-motion preference.
+
+The docs home includes typography, status and editable control specimens.
+Use its theme selector to compare light and dark treatments.
+
 ## License
 
 This project is licensed under the GNU Affero General Public License v3.0 or later - see the [LICENSE](LICENSE) file for details.

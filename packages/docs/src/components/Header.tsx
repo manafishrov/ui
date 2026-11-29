@@ -13,6 +13,7 @@ import {
   SelectValue,
 } from '@manafishrov/ui/select';
 
+import * as m from '@/paraglide/messages';
 import { getLocale, isLocale, locales, setLocale } from '@/paraglide/runtime';
 
 type Theme = 'light' | 'dark' | 'system';
@@ -55,7 +56,7 @@ const LocaleSelect: Component = () => (
       }
     }}
   >
-    <SelectTrigger>
+    <SelectTrigger aria-label={m.docs_foundations_locale()}>
       <SelectValue />
       <SelectIndicator />
     </SelectTrigger>
@@ -85,7 +86,7 @@ const ThemeSelect: Component = () => {
         }
       }}
     >
-      <SelectTrigger>
+      <SelectTrigger aria-label={m.docs_foundations_theme()}>
         <SelectValue />
         <SelectIndicator />
       </SelectTrigger>
@@ -103,13 +104,16 @@ const ThemeSelect: Component = () => {
 };
 
 export const Header: Component = () => (
-  <header class='top-0 backdrop-blur sticky z-50 shrink-0 border-b border-border bg-background/95 supports-backdrop-filter:bg-background/60'>
+  <header class='top-0 sticky z-50 shrink-0 border-b border-border bg-background'>
     <div class='px-4 py-4 container mx-auto'>
-      <nav class='gap-6 flex items-center justify-between'>
-        <Link to='/' class='text-lg font-semibold font-branding hover:text-primary'>
+      <nav class='gap-3 flex flex-wrap items-center justify-between'>
+        <Link
+          to='/'
+          class='text-base font-semibold tracking-tight font-branding hover:text-primary'
+        >
           Manafish UI
         </Link>
-        <div class='gap-2 flex'>
+        <div class='gap-2 min-w-0 flex'>
           <LocaleSelect />
           <ThemeSelect />
         </div>

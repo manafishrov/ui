@@ -17,7 +17,7 @@ export const SheetOverlay: Component<SheetPrimitive.BackdropProps> = (props) => 
     <SheetPrimitive.Backdrop
       data-slot='sheet-overlay'
       class={cn(
-        'bg-black/40 inset-0 backdrop-blur-sm fixed z-50',
+        'bg-black/45 inset-0 fixed z-50',
         'data-[state=open]:animate-in data-[state=open]:fade-in-0',
         'data-[state=closed]:animate-out data-[state=closed]:fade-out-0',
         local.class,
@@ -37,8 +37,8 @@ export const SheetPositioner: Component<
       data-side={side}
       class={cn(
         'fixed z-50 flex flex-col',
-        'data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:h-auto data-[side=top]:max-h-[90vh]',
-        'data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:h-auto data-[side=bottom]:max-h-[90vh]',
+        'data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:h-auto data-[side=top]:max-h-[90dvh]',
+        'data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:h-auto data-[side=bottom]:max-h-[90dvh]',
         'data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:w-auto data-[side=left]:max-w-[90vw]',
         'data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:w-auto data-[side=right]:max-w-[90vw]',
         local.class,
@@ -59,7 +59,7 @@ export const SheetContent: Component<
       data-slot='sheet-content'
       data-side={side}
       class={cn(
-        'gap-4 p-6 shadow-lg relative flex h-full w-full flex-col bg-background outline-none',
+        'gap-4 p-6 relative flex h-full w-full flex-col overflow-y-auto overscroll-contain bg-background shadow-dialog outline-none',
         'border-l border-border',
         'data-[side=left]:border-r data-[side=left]:border-l-0',
         'data-[side=top]:border-b data-[side=top]:border-l-0',

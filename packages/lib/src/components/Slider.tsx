@@ -34,7 +34,7 @@ export const SliderValueText: Component<SliderPrimitive.ValueTextProps> = (props
   const [local, others] = splitProps(props, ['class']);
   return (
     <SliderPrimitive.ValueText
-      class={cn('text-sm mb-2 text-muted-foreground tabular-nums', local.class)}
+      class={cn('text-sm mb-2 font-sans text-foreground tabular-nums', local.class)}
       {...others}
     />
   );
@@ -45,7 +45,7 @@ export const SliderControl: Component<SliderPrimitive.ControlProps> = (props) =>
   return (
     <SliderPrimitive.Control
       class={cn(
-        'data-[orientation=vertical]:min-h-40 relative flex w-full touch-none items-center select-none data-[disabled=true]:opacity-50 data-[orientation=vertical]:h-full data-[orientation=vertical]:w-auto data-[orientation=vertical]:flex-col',
+        'min-h-5 data-[orientation=vertical]:min-h-40 pointer-coarse:min-h-11 relative flex w-full touch-none items-center select-none data-[disabled=true]:opacity-50 data-[orientation=vertical]:h-full data-[orientation=vertical]:w-auto data-[orientation=vertical]:flex-col',
         local.class,
       )}
       {...others}
@@ -59,7 +59,7 @@ export const SliderTrack: Component<SliderPrimitive.TrackProps> = (props) => {
     <SliderPrimitive.Track
       data-slot='slider-track'
       class={cn(
-        'data-[orientation=horizontal]:h-1.5 data-[orientation=vertical]:w-1.5 relative grow overflow-hidden rounded-full bg-muted select-none data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full',
+        'data-[orientation=horizontal]:h-1 data-[orientation=vertical]:w-1 relative grow overflow-hidden rounded-full bg-muted select-none data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full',
         local.class,
       )}
       {...others}
@@ -87,7 +87,7 @@ export const SliderThumb: Component<SliderPrimitive.ThumbProps> = (props) => {
     <SliderPrimitive.Thumb
       data-slot='slider-thumb'
       class={cn(
-        'size-4 bg-white shadow-sm after:-inset-2 relative block shrink-0 rounded-full border border-ring ring-ring/50 transition-[color,box-shadow] select-none after:absolute hover:ring-[3px] focus-visible:outline-hidden has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50 data-active:ring-[3px] data-disabled:pointer-events-none data-[disabled=true]:opacity-50 data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring/50',
+        'size-4 pointer-coarse:size-6 after:-inset-2 pointer-coarse:after:-inset-2.5 relative block shrink-0 rounded-full border-2 border-background bg-foreground shadow-none ring-ring/60 transition-[color,box-shadow] select-none after:absolute hover:ring-2 focus-visible:outline-hidden has-focus-visible:ring-2 has-focus-visible:ring-ring/60 data-active:ring-2 data-disabled:pointer-events-none data-[disabled=true]:opacity-50 data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring/60',
         local.class,
       )}
       {...others}
@@ -100,7 +100,13 @@ export const SliderThumb: Component<SliderPrimitive.ThumbProps> = (props) => {
 
 export const SliderMarkerGroup: Component<SliderPrimitive.MarkerGroupProps> = (props) => {
   const [local, others] = splitProps(props, ['class']);
-  return <SliderPrimitive.MarkerGroup class={cn('mt-2 mb-2', local.class)} {...others} />;
+  // Marks are positioned absolutely, so the group reserves their line of text.
+  return (
+    <SliderPrimitive.MarkerGroup
+      class={cn('mt-1 mb-2 data-[orientation=horizontal]:h-4', local.class)}
+      {...others}
+    />
+  );
 };
 
 export const SliderMarker: Component<SliderPrimitive.MarkerProps> = (props) => {
@@ -108,7 +114,7 @@ export const SliderMarker: Component<SliderPrimitive.MarkerProps> = (props) => {
   return (
     <SliderPrimitive.Marker
       class={cn(
-        '-translate-x-1/2 text-[10px] text-muted-foreground data-[orientation=vertical]:-translate-y-1/2 data-[state=at-value]:text-foreground',
+        'text-xs -translate-x-1/2 font-sans text-muted-foreground data-[orientation=vertical]:-translate-y-1/2 data-[state=at-value]:text-foreground',
         local.class,
       )}
       {...others}
@@ -144,7 +150,7 @@ export const SliderCircleValueText: Component<AngleSliderPrimitive.ValueTextProp
   const [local, others] = splitProps(props, ['class']);
   return (
     <AngleSliderPrimitive.ValueText
-      class={cn('text-sm text-muted-foreground tabular-nums', local.class)}
+      class={cn('text-sm font-sans text-foreground tabular-nums', local.class)}
       data-slot='slider-circle-value-text'
       {...others}
     />
@@ -158,7 +164,7 @@ export const SliderCircleTrack: Component<AngleSliderPrimitive.ControlProps> = (
       class={cn(
         'size-24 relative flex items-center justify-center rounded-full bg-muted select-none',
         'after:inset-2 after:absolute after:rounded-full after:bg-background',
-        'data-[disabled=true]:opacity-50 data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring/50',
+        'data-[disabled=true]:opacity-50 data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring/60',
         local.class,
       )}
       data-slot='slider-circle-track'
@@ -202,8 +208,8 @@ export const SliderCircleThumb: Component<AngleSliderPrimitive.ThumbProps> = (pr
     <AngleSliderPrimitive.Thumb
       class={cn(
         'inset-0 absolute z-20 rounded-full outline-none',
-        'before:top-1 before:size-4 before:bg-white before:shadow-sm before:absolute before:left-1/2 before:-translate-x-1/2 before:-translate-y-1/2 before:rounded-full before:border before:border-ring before:transition-[color,box-shadow] before:data-active:ring-[3px] before:data-active:ring-ring/50',
-        'has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50 data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring/50',
+        'before:top-1 before:size-4 before:absolute before:left-1/2 before:-translate-x-1/2 before:-translate-y-1/2 before:rounded-full before:border before:border-ring before:bg-foreground before:shadow-none before:transition-[color,box-shadow] before:data-active:ring-2 before:data-active:ring-ring/60',
+        'has-focus-visible:ring-2 has-focus-visible:ring-ring/60 data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring/60',
         local.class,
       )}
       data-slot='slider-circle-thumb'

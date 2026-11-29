@@ -37,7 +37,7 @@ export const AccordionTrigger: Component<AccordionPrimitive.ItemTriggerProps> = 
     <AccordionPrimitive.ItemTrigger
       data-slot='accordion-trigger'
       class={cn(
-        'py-2.5 text-sm font-medium rounded-lg border border-transparent text-left transition-all outline-none hover:underline focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50',
+        'py-2.5 text-sm font-medium rounded-lg border border-transparent text-left transition-all outline-none hover:underline focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/60 disabled:pointer-events-none disabled:opacity-50',
         'relative flex w-full flex-1 items-start justify-between',
         local.class,
       )}

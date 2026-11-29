@@ -19,7 +19,7 @@ export const TabsList: Component<TabsPrimitive.ListProps> = (props) => {
     <TabsPrimitive.List
       data-slot='tabs-list'
       class={cn(
-        'h-9 p-1 inline-flex items-center justify-center rounded-lg bg-muted text-muted-foreground',
+        'min-h-10 gap-1 inline-flex items-center border-b text-muted-foreground',
         local.class,
       )}
       {...others}
@@ -33,8 +33,8 @@ export const TabsTrigger: Component<TabsPrimitive.TriggerProps> = (props) => {
     <TabsPrimitive.Trigger
       data-slot='tabs-trigger'
       class={cn(
-        'px-3 py-1 text-sm font-medium inline-flex items-center justify-center rounded-md whitespace-nowrap ring-offset-background transition-all outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50',
-        'data-selected:shadow-sm data-selected:bg-background data-selected:text-foreground',
+        'min-h-8 pointer-coarse:min-h-11 px-3 py-1 text-sm font-medium inline-flex items-center justify-center rounded-md whitespace-nowrap ring-offset-background transition-all outline-none focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50',
+        'rounded-none border-b-2 border-transparent hover:text-foreground data-selected:border-primary data-selected:text-foreground',
         local.class,
       )}
       {...others}
@@ -48,7 +48,7 @@ export const TabsContent: Component<TabsPrimitive.ContentProps> = (props) => {
     <TabsPrimitive.Content
       data-slot='tabs-content'
       class={cn(
-        'mt-2 ring-offset-background outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-offset-2',
+        'mt-2 ring-offset-background outline-none focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-offset-2',
         local.class,
       )}
       {...others}

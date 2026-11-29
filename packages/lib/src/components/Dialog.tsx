@@ -17,7 +17,7 @@ export const DialogOverlay: Component<DialogPrimitive.BackdropProps> = (props) =
     <DialogPrimitive.Backdrop
       data-slot='dialog-overlay'
       class={cn(
-        'bg-black/10 inset-0 backdrop-blur-xs fixed isolate z-50 duration-100',
+        'bg-black/45 inset-0 fixed isolate z-50 duration-100',
         'data-[state=open]:animate-in data-[state=open]:fade-in-0',
         'data-[state=closed]:animate-out data-[state=closed]:fade-out-0',
         local.class,
@@ -45,9 +45,9 @@ export const DialogContent: Component<DialogPrimitive.ContentProps> = (props) =>
     <DialogPrimitive.Content
       data-slot='dialog-content'
       class={cn(
-        'gap-4 p-4 text-sm shadow-lg sm:max-w-sm relative isolate grid w-full max-w-[calc(100%-2rem)] rounded-xl bg-background ring-1 ring-foreground/10 duration-100 outline-none',
-        'data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95',
-        'data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95',
+        'gap-4 p-4 text-sm sm:max-w-sm relative isolate grid max-h-[calc(100dvh-2rem)] w-full max-w-[calc(100%-2rem)] overflow-y-auto overscroll-contain rounded-xl bg-popover text-popover-foreground shadow-dialog ring-1 ring-border duration-100 outline-none',
+        'data-[state=open]:animate-in data-[state=open]:fade-in-0 ',
+        'data-[state=closed]:animate-out data-[state=closed]:fade-out-0 ',
         local.class,
       )}
       {...others}
@@ -103,7 +103,7 @@ export const DialogTitle: Component<DialogPrimitive.TitleProps> = (props) => {
   return (
     <DialogPrimitive.Title
       data-slot='dialog-title'
-      class={cn('text-base font-medium leading-none', local.class)}
+      class={cn('pr-10 text-lg font-semibold leading-snug', local.class)}
       {...others}
     />
   );

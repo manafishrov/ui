@@ -23,31 +23,28 @@ export const DatePickerTable: Component<DatePickerPrimitive.TableProps> = (props
     />
   );
 };
-export const DatePickerTableBody: Component<DatePickerPrimitive.TableBodyProps> = (props) => {
-  const [local, others] = splitProps(props, ['class']);
-  return <DatePickerPrimitive.TableBody class={cn('', local.class)} {...others} />;
-};
+export const DatePickerTableBody = DatePickerPrimitive.TableBody;
 export const DatePickerTableCell: Component<DatePickerPrimitive.TableCellProps> = (props) => {
   const [local, others] = splitProps(props, ['class']);
   return (
     <DatePickerPrimitive.TableCell
       class={cn(
-        'text-sm p-0 relative text-center focus-within:relative focus-within:z-20 [&:has([data-selected])]:bg-accent first:[&:has([data-selected])]:rounded-l-md last:[&:has([data-selected])]:rounded-r-md',
+        'text-sm p-0 min-w-0 relative flex-1 text-center focus-within:relative focus-within:z-20 [&:has([data-selected])]:bg-accent first:[&:has([data-selected])]:rounded-l-md last:[&:has([data-selected])]:rounded-r-md',
         local.class,
       )}
       {...others}
     />
   );
 };
-export const DatePickerTableHead: Component<DatePickerPrimitive.TableHeadProps> = (props) => {
-  const [local, others] = splitProps(props, ['class']);
-  return <DatePickerPrimitive.TableHead class={cn('', local.class)} {...others} />;
-};
+export const DatePickerTableHead = DatePickerPrimitive.TableHead;
 export const DatePickerTableHeader: Component<DatePickerPrimitive.TableHeaderProps> = (props) => {
   const [local, others] = splitProps(props, ['class']);
   return (
     <DatePickerPrimitive.TableHeader
-      class={cn('w-9 font-normal rounded-md text-[0.8rem] text-muted-foreground', local.class)}
+      class={cn(
+        'w-9 font-normal flex-1 rounded-md text-[0.8rem] text-muted-foreground',
+        local.class,
+      )}
       {...others}
     />
   );
@@ -77,7 +74,7 @@ export const DatePickerInput: Component<DatePickerPrimitive.InputProps> = (props
   return (
     <DatePickerPrimitive.Input
       class={cn(
-        'h-9 px-3 py-2 text-sm file:text-sm file:font-medium shadow-sm flex w-full rounded-lg border border-input bg-background transition-colors file:border-0 file:bg-transparent placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 dark:bg-input/30 dark:hover:bg-input/50',
+        'h-9 pointer-coarse:h-11 px-2.5 py-1 text-base md:text-sm file:text-sm file:font-medium flex w-full rounded-lg border border-input bg-card tabular-nums shadow-none transition-colors file:border-0 file:bg-transparent placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50',
         local.class,
       )}
       {...others}
@@ -90,7 +87,7 @@ export const DatePickerTrigger: Component<DatePickerPrimitive.TriggerProps> = (p
     <DatePickerPrimitive.Trigger
       class={cn(
         buttonVariants({ variant: 'outline', size: 'icon' }),
-        'size-9 p-0 font-normal',
+        'p-0 font-normal',
         local.class,
       )}
       {...others}
@@ -108,7 +105,7 @@ export const DatePickerContent: Component<DatePickerPrimitive.ContentProps> = (p
   return (
     <DatePickerPrimitive.Content
       class={cn(
-        'w-72 p-3 shadow-md rounded-lg bg-popover text-popover-foreground ring-1 ring-foreground/10 outline-none data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95',
+        'w-72 p-3 max-w-[calc(100vw-2rem)] rounded-lg bg-popover text-popover-foreground shadow-floating ring-1 ring-foreground/10 outline-none data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in  data-[state=open]:fade-in-0 pointer-coarse:w-[21rem] ',
         local.class,
       )}
       {...others}
@@ -120,8 +117,8 @@ export const DatePickerPrevTrigger: Component<DatePickerPrimitive.PrevTriggerPro
   return (
     <DatePickerPrimitive.PrevTrigger
       class={cn(
-        buttonVariants({ variant: 'outline' }),
-        'size-7 p-0 left-1 absolute bg-transparent opacity-50 hover:opacity-100',
+        buttonVariants({ variant: 'ghost', size: 'icon-sm' }),
+        'p-0 left-0 absolute text-muted-foreground',
         local.class,
       )}
       {...others}
@@ -135,8 +132,8 @@ export const DatePickerNextTrigger: Component<DatePickerPrimitive.NextTriggerPro
   return (
     <DatePickerPrimitive.NextTrigger
       class={cn(
-        buttonVariants({ variant: 'outline' }),
-        'size-7 p-0 right-1 absolute bg-transparent opacity-50 hover:opacity-100',
+        buttonVariants({ variant: 'ghost', size: 'icon-sm' }),
+        'p-0 right-0 absolute text-muted-foreground',
         local.class,
       )}
       {...others}
@@ -153,7 +150,7 @@ export const DatePickerTableCellTrigger: Component<DatePickerPrimitive.TableCell
     <DatePickerPrimitive.TableCellTrigger
       class={cn(
         buttonVariants({ variant: 'ghost' }),
-        'size-9 p-0 font-normal data-selected:opacity-100',
+        'h-9 min-w-0 p-0 font-normal w-full data-selected:opacity-100',
         'data-today:bg-accent data-today:text-accent-foreground',
         'data-selected:bg-primary data-selected:text-primary-foreground data-selected:hover:bg-primary data-selected:hover:text-primary-foreground data-selected:focus:bg-primary data-selected:focus:text-primary-foreground',
         'data-disabled:text-muted-foreground data-[disabled=true]:opacity-50',
@@ -170,14 +167,14 @@ export const DatePickerViewControl: Component<DatePickerPrimitive.ViewControlPro
   const [local, others] = splitProps(props, ['class', 'children']);
   return (
     <DatePickerPrimitive.ViewControl
-      class={cn('pt-1 mb-4 px-8 relative flex items-center justify-center', local.class)}
+      class={cn('mb-2 px-11 relative flex items-center justify-center', local.class)}
       {...others}
     >
       <DatePickerPrevTrigger />
       <DatePickerViewTrigger
         asChild={(triggerProps) => (
           <button
-            class={cn(buttonVariants({ variant: 'ghost' }), 'h-7 px-2 py-1 text-sm font-medium')}
+            class={cn(buttonVariants({ variant: 'ghost' }), 'h-8 px-2 py-1 text-sm font-medium')}
             {...triggerProps()}
           >
             <DatePickerRangeText />

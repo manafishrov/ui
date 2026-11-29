@@ -23,7 +23,7 @@ export const HoverCardContent: Component<HoverCardPrimitive.ContentProps> = (pro
     <HoverCardPrimitive.Content
       data-slot='hover-card-content'
       class={cn(
-        'p-4 text-sm shadow-md w-64 relative isolate z-50 origin-(--transform-origin) transform-gpu rounded-lg border border-border bg-popover text-popover-foreground duration-100 will-change-transform outline-none [--arrow-background:var(--popover)]',
+        'p-4 text-sm w-64 relative isolate z-50 origin-(--transform-origin) transform-gpu rounded-lg border border-border bg-popover text-popover-foreground shadow-floating duration-100 will-change-transform outline-none [--arrow-background:var(--popover)]',
         "after:pointer-events-none after:absolute after:z-[60] after:rounded-full after:content-['']",
         'data-[placement^=bottom]:after:top-0 data-[placement^=bottom]:after:right-[0.17rem] data-[placement^=bottom]:after:left-[0.17rem] data-[placement^=bottom]:after:h-px data-[placement^=bottom]:after:bg-popover',
         'data-[placement^=top]:after:bottom-0 data-[placement^=top]:after:right-[0.17rem] data-[placement^=top]:after:left-[0.17rem] data-[placement^=top]:after:h-px data-[placement^=top]:after:bg-popover',

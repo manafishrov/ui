@@ -20,12 +20,12 @@ const GettingStartedMenuItem: Component = () => (
       <ul class='gap-3 p-4 md:max-w-sm lg:max-w-md lg:grid-cols-[.75fr_1fr] grid'>
         <li class='row-span-3'>
           <NavigationMenuLink
-            class='p-6 focus:shadow-md flex h-full w-full flex-col justify-end rounded-md bg-gradient-to-b from-muted/50 to-muted no-underline outline-none select-none'
+            class='p-6 flex h-full w-full flex-col justify-end rounded-md bg-muted no-underline outline-none select-none focus:ring-2 focus:ring-ring'
             href='/'
           >
             <div class='mb-2 mt-4 text-lg font-medium'>@manafishrov/ui</div>
             <p class='text-sm leading-tight text-muted-foreground'>
-              Beautifully designed components.
+              Shared controls for Manafish interfaces.
             </p>
           </NavigationMenuLink>
         </li>
@@ -79,7 +79,7 @@ const NavigationMenuDocPage: Component = () => (
     </div>
 
     <NavigationMenu>
-      <NavigationMenuList>
+      <NavigationMenuList class='flex-wrap justify-start'>
         <GettingStartedMenuItem />
         <ComponentsMenuItem />
         <DocumentationMenuItem />

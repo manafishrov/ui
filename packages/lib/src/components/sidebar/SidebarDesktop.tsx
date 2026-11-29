@@ -67,7 +67,7 @@ const SidebarDesktopContainer: Component<SidebarDesktopContainerProps> = (props)
         data-sidebar='sidebar'
         data-slot='sidebar-inner'
         class={cn(
-          'group-data-[variant=floating]:shadow-sm flex size-full flex-col bg-sidebar group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:ring-1 group-data-[variant=floating]:ring-sidebar-border',
+          'flex size-full flex-col bg-sidebar group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:shadow-none group-data-[variant=floating]:ring-1 group-data-[variant=floating]:ring-sidebar-border',
           local.innerClass,
         )}
       >

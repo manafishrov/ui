@@ -26,8 +26,8 @@ export const MenuContent: Component<MenuPrimitive.ContentProps> = (props) => {
     <MenuPrimitive.Content
       data-slot='menu-content'
       class={cn(
-        'min-w-32 p-1 shadow-md isolate overflow-hidden rounded-md border bg-popover text-popover-foreground outline-none',
-        'data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95',
+        'min-w-32 p-1 isolate max-h-(--available-height) overflow-x-hidden overflow-y-auto rounded-md border bg-popover text-popover-foreground shadow-floating outline-none',
+        'data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0  data-[state=open]:animate-in data-[state=open]:fade-in-0 ',
         local.class,
       )}
       {...others}
@@ -41,7 +41,7 @@ export const MenuItem: Component<MenuPrimitive.ItemProps> = (props) => {
     <MenuPrimitive.Item
       data-slot='menu-item'
       class={cn(
-        'px-2 py-1.5 text-sm relative flex cursor-default items-center rounded-sm transition-colors outline-none select-none data-disabled:pointer-events-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-[disabled=true]:opacity-50',
+        'px-2 py-1.5 min-h-8 pointer-coarse:min-h-11 text-sm relative flex cursor-default items-center rounded-sm transition-colors outline-none select-none data-disabled:pointer-events-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-[disabled=true]:opacity-50',
         local.class,
       )}
       {...others}
@@ -55,7 +55,7 @@ export const MenuTriggerItem: Component<MenuPrimitive.TriggerItemProps> = (props
     <MenuPrimitive.TriggerItem
       data-slot='menu-trigger-item'
       class={cn(
-        'px-2 py-1.5 text-sm flex cursor-default items-center rounded-sm outline-none select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground',
+        'px-2 py-1.5 min-h-8 pointer-coarse:min-h-11 text-sm flex cursor-default items-center rounded-sm outline-none select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground',
         local.class,
       )}
       {...others}
@@ -107,7 +107,7 @@ export const MenuCheckboxItem: Component<MenuPrimitive.CheckboxItemProps> = (pro
     <MenuPrimitive.CheckboxItem
       data-slot='menu-checkbox-item'
       class={cn(
-        'py-1.5 pr-2 pl-8 text-sm relative flex cursor-default items-center rounded-sm transition-colors outline-none select-none data-disabled:pointer-events-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-[disabled=true]:opacity-50',
+        'py-1.5 pr-2 pl-8 min-h-8 pointer-coarse:min-h-11 text-sm relative flex cursor-default items-center rounded-sm transition-colors outline-none select-none data-disabled:pointer-events-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-[disabled=true]:opacity-50',
         local.class,
       )}
       {...others}
@@ -126,7 +126,7 @@ export const MenuRadioItem: Component<MenuPrimitive.RadioItemProps> = (props) =>
     <MenuPrimitive.RadioItem
       data-slot='menu-radio-item'
       class={cn(
-        'py-1.5 pr-2 pl-8 text-sm relative flex cursor-default items-center rounded-sm transition-colors outline-none select-none data-disabled:pointer-events-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-[disabled=true]:opacity-50',
+        'py-1.5 pr-2 pl-8 min-h-8 pointer-coarse:min-h-11 text-sm relative flex cursor-default items-center rounded-sm transition-colors outline-none select-none data-disabled:pointer-events-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-[disabled=true]:opacity-50',
         local.class,
       )}
       {...others}

@@ -23,7 +23,9 @@ export const Fieldset: Component<PrimitiveFieldset.RootProps> = (props) => {
     <PrimitiveFieldset.Root
       data-slot='field-set'
       class={cn(
-        'gap-4 has-data-[slot=checkbox-group]:gap-3 has-data-[slot=radio-group]:gap-3 flex flex-col',
+        // A fieldset otherwise grows to its content's min width, so a wide table
+        // Would push the whole form past the viewport instead of scrolling.
+        'min-w-0 gap-4 has-data-[slot=checkbox-group]:gap-3 has-data-[slot=radio-group]:gap-3 flex flex-col',
         local.class,
       )}
       {...others}
@@ -60,7 +62,7 @@ export const FieldGroup: Component<ComponentProps<'div'>> = (props) => {
     <div
       data-slot='field-group'
       class={cn(
-        'gap-5 data-[slot=checkbox-group]:gap-3 *:data-[slot=field-group]:gap-4 group/field-group @container/field-group flex w-full flex-col',
+        'data-[slot=checkbox-group]:gap-3 *:data-[slot=field-group]:gap-4 group/field-group @container/field-group flex w-full flex-col gap-[var(--field-spacing,1.25rem)]',
         local.class,
       )}
       {...others}
@@ -117,7 +119,7 @@ export const FieldInput: Component<PrimitiveField.InputProps> = (props) => {
     <PrimitiveField.Input
       data-slot='field-input'
       class={cn(
-        'min-w-0 text-base md:text-sm h-8 px-2.5 py-1 flex w-full rounded-lg border border-input bg-transparent transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 data-[invalid=true]:border-destructive data-[invalid=true]:ring-[3px] data-[invalid=true]:ring-destructive/20 data-[readonly=true]:cursor-default data-[readonly=true]:focus-visible:border-input data-[readonly=true]:focus-visible:ring-0 dark:bg-input/30 dark:disabled:bg-input/80 dark:data-[invalid=true]:border-destructive/50 dark:data-[invalid=true]:ring-destructive/40',
+        'min-w-0 text-base md:text-sm h-9 pointer-coarse:h-11 px-2.5 py-1 flex w-full rounded-lg border border-input bg-card transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/60 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 data-[invalid=true]:border-destructive data-[invalid=true]:ring-2 data-[invalid=true]:ring-destructive/20 data-[readonly=true]:cursor-default data-[readonly=true]:focus-visible:border-input data-[readonly=true]:focus-visible:ring-0 dark:disabled:bg-input/80 dark:data-[invalid=true]:border-destructive/50 dark:data-[invalid=true]:ring-destructive/40',
         local.class,
       )}
       {...others}
@@ -131,7 +133,7 @@ export const FieldTextarea: Component<PrimitiveField.TextareaProps> = (props) =>
     <PrimitiveField.Textarea
       data-slot='field-textarea'
       class={cn(
-        'min-w-0 text-base md:text-sm px-2.5 py-2 flex min-h-[80px] w-full rounded-lg border border-input bg-transparent transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 data-[invalid=true]:border-destructive data-[invalid=true]:ring-[3px] data-[invalid=true]:ring-destructive/20 data-[readonly=true]:cursor-default data-[readonly=true]:focus-visible:border-input data-[readonly=true]:focus-visible:ring-0 dark:bg-input/30 dark:disabled:bg-input/80 dark:data-[invalid=true]:border-destructive/50 dark:data-[invalid=true]:ring-destructive/40',
+        'min-w-0 text-base md:text-sm px-2.5 py-2 flex min-h-[80px] w-full rounded-lg border border-input bg-card transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/60 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 data-[invalid=true]:border-destructive data-[invalid=true]:ring-2 data-[invalid=true]:ring-destructive/20 data-[readonly=true]:cursor-default data-[readonly=true]:focus-visible:border-input data-[readonly=true]:focus-visible:ring-0 dark:disabled:bg-input/80 dark:data-[invalid=true]:border-destructive/50 dark:data-[invalid=true]:ring-destructive/40',
         local.class,
       )}
       {...others}
@@ -145,7 +147,7 @@ export const FieldSelect: Component<PrimitiveField.SelectProps> = (props) => {
     <PrimitiveField.Select
       data-slot='field-select'
       class={cn(
-        'min-w-0 text-base md:text-sm h-8 px-2.5 py-1 flex w-full rounded-lg border border-input bg-transparent transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 data-[invalid=true]:border-destructive data-[invalid=true]:ring-[3px] data-[invalid=true]:ring-destructive/20 data-[readonly=true]:cursor-default data-[readonly=true]:focus-visible:border-input data-[readonly=true]:focus-visible:ring-0 dark:bg-input/30 dark:disabled:bg-input/80 dark:data-[invalid=true]:border-destructive/50 dark:data-[invalid=true]:ring-destructive/40',
+        'min-w-0 text-base md:text-sm h-9 pointer-coarse:h-11 px-2.5 py-1 flex w-full rounded-lg border border-input bg-card transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/60 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 data-[invalid=true]:border-destructive data-[invalid=true]:ring-2 data-[invalid=true]:ring-destructive/20 data-[readonly=true]:cursor-default data-[readonly=true]:focus-visible:border-input data-[readonly=true]:focus-visible:ring-0 dark:disabled:bg-input/80 dark:data-[invalid=true]:border-destructive/50 dark:data-[invalid=true]:ring-destructive/40',
         local.class,
       )}
       {...others}
@@ -259,10 +261,11 @@ export const FieldError: Component<FieldErrorProps> = (props) => {
   const uniqueErrors = createMemo(() => fieldErrorMessages(local.errors));
 
   return (
-    <div class='mt-[3px] flex min-h-[0.875rem] flex-col justify-start'>
+    // Takes space only when there is an error, so valid forms stay compact.
+    <div class='mt-1 flex flex-col justify-start empty:hidden'>
       <PrimitiveField.ErrorText
         data-slot='field-error'
-        class={cn('font-medium text-[0.8rem] leading-[0.875rem] text-destructive', local.class)}
+        class={cn('font-medium text-sm leading-snug text-destructive', local.class)}
         {...others}
       >
         <Show

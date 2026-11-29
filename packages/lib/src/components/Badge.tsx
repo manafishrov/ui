@@ -2,7 +2,7 @@ import { type Component, type ComponentProps, splitProps } from 'solid-js';
 import { type VariantProps, tv } from 'tailwind-variants';
 
 export const badgeVariants = tv({
-  base: 'h-5 gap-1 rounded-4xl px-2 py-0.5 text-xs font-medium group/badge has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&>svg]:size-3! inline-flex w-fit shrink-0 items-center justify-center overflow-hidden border border-transparent whitespace-nowrap transition-all select-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40',
+  base: 'min-h-5 gap-1 px-2 py-0.5 text-xs font-medium group/badge has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&>svg]:size-3! inline-flex w-fit shrink-0 items-center justify-center overflow-hidden rounded-md border border-transparent whitespace-nowrap transition-all select-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/60 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40',
   variants: {
     variant: {
       default: 'bg-primary text-primary-foreground [a]:hover:bg-primary/80',

@@ -11,7 +11,7 @@ export const TooltipTrigger: Component<TooltipPrimitive.TriggerProps> = (props) 
     <TooltipPrimitive.Trigger
       data-slot='tooltip-trigger'
       class={cn(
-        'rounded-sm outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50',
+        'rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring/60',
         local.class,
       )}
       {...others}
@@ -37,7 +37,7 @@ export const TooltipContent: Component<TooltipPrimitive.ContentProps> = (props) 
     <TooltipPrimitive.Content
       data-slot='tooltip-content'
       class={cn(
-        'px-3 py-1.5 text-xs shadow-md relative isolate z-50 transform-gpu overflow-visible rounded-md bg-foreground text-background will-change-transform [--arrow-background:var(--foreground)]',
+        'px-3 py-1.5 text-xs relative isolate z-50 transform-gpu overflow-visible rounded-md bg-foreground text-background shadow-floating will-change-transform [--arrow-background:var(--foreground)]',
         'origin-(--transform-origin)',
         'data-[state=open]:animate-in data-[state=open]:fade-in-0',
         'data-[state=closed]:animate-out data-[state=closed]:fade-out-0',
