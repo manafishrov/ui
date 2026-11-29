@@ -15,6 +15,17 @@ import WarningIcon from '~icons/material-symbols/warning';
 import { buttonVariants } from '@/components/Button';
 import { Spinner } from '@/components/Spinner';
 
+/**
+ * Headless toast parts for layouts the styled `Toaster` does not cover. They are unstyled:
+ * the library's toast CSS only applies to its own toasts (`data-slot='toast'`).
+ */
+export { Toaster as ToastGroup, type ToastOptions } from '@ark-ui/solid/toast';
+export const ToastRoot = Toast.Root;
+export const ToastTitle = Toast.Title;
+export const ToastDescription = Toast.Description;
+export const ToastActionTrigger = Toast.ActionTrigger;
+export const ToastCloseTrigger = Toast.CloseTrigger;
+
 export const toast = createToaster({
   placement: 'bottom-end',
   overlap: true,
@@ -35,6 +46,7 @@ const ToastIcon: Component<{ type: ToastOptions['type'] }> = (props) => (
 
 const ToastItem: Component<{ toast: Accessor<ToastOptions> }> = (props) => (
   <Toast.Root
+    data-slot='toast'
     class={cn(
       'group gap-2 px-4 py-3.5 min-w-80 ease-in-out pointer-events-auto relative flex w-full max-w-[min(28rem,calc(100vw-2rem))] items-center rounded-xl border bg-popover shadow-dialog',
       'border-border text-popover-foreground',

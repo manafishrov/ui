@@ -1,4 +1,6 @@
-[data-scope='toast'][data-part='root'] {
+/* Scoped to the styled Toaster's own toasts, so custom layouts built from the headless parts
+   do not inherit its stacking transforms. */
+[data-slot='toast'] {
   translate: var(--x) var(--y);
   scale: var(--scale);
   z-index: var(--z-index);
