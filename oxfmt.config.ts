@@ -9,6 +9,7 @@ export default defineConfig({
     '**/autoImports.d.ts',
     '**/paraglide/**',
     '**/i18n.inlang/.meta.json',
+    '**/i18n.inlang/cache/**',
     '**/*.gen.ts',
   ],
   singleQuote: true,
