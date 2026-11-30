@@ -70,17 +70,17 @@ const useSidebarState = (
 
   return {
     isMobile,
-    setMobileDisabled: (value) => {
+    setMobileDisabled: (value): void => {
       setMobileDisabled(value);
     },
     openMobile,
-    setOpenMobile: (value) => {
+    setOpenMobile: (value): void => {
       setOpenMobile(value);
     },
     open,
     setOpen,
     side,
-    setSide: (value) => {
+    setSide: (value): void => {
       setSide(value);
     },
   };
