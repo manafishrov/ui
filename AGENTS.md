@@ -10,7 +10,7 @@ site).
 
 - Bun + TypeScript, Vite, SolidJS
 - Tailwind v4, oxlint, oxfmt
-- Nix flake for the dev shell (Git for install hooks, Bun, and Node.js 24/npm)
+- Nix flake for the dev shell (Git for install hooks, Bun, and Node.js 26/npm)
 - semantic-release (automated publishing)
 
 ## Foundations
@@ -24,8 +24,8 @@ when adding components — don't reinvent behaviour that already exists:
   Menu, Select, Slider, Tabs, TagsInput, Tooltip, TreeView, …). Reach for
   Ark first; only build from scratch if no primitive fits.
 - **`tailwind-variants`** — variant API for component styling. Used for all
-  variant/size/state combinations.
-- **`tailwind-merge`** — class merging via the shared `cn` helper.
+  variant/size/state combinations, and class merging through its `cn` helper
+  (v4 ships its own merge tables; don't add `tailwind-merge` beside it).
 - **`tw-animate-css`** — animation utilities for Tailwind v4.
 - **`@tanstack/solid-form`** — backs the `form` export.
 - **`@tanstack/solid-router`** — backs the `link` export.
@@ -72,7 +72,7 @@ bun run lint           # oxlint, --deny-warnings, type-aware
 bun run test           # Bun cookie, icon, field-error, Theme, exit-animation, export and publisher regressions
 ```
 
-TypeScript Language Server 6 requires Node >=22.22.2; the dev shell supplies 24.
+TypeScript Language Server 6 requires Node >=22.22.2; the dev shell supplies 26.
 Native TypeScript 7 has no legacy tsserver. Set the editor's
 `initializationOptions.tsserver.path` to the installed JavaScript compatibility
 server; resolve its absolute path from the repository root with:

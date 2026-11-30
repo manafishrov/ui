@@ -23,7 +23,7 @@
       default = pkgs.mkShell {
         buildInputs = [
           pkgs.git
-          pkgs.nodejs_24
+          pkgs.nodejs_26
           unstable.bun
         ];
       };

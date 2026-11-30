@@ -100,6 +100,8 @@ export default defineConfig({
       project: './i18n.inlang',
       outdir: './src/paraglide',
       strategy: ['globalVariable', 'baseLocale'],
+      // Publish physical message files; Paraglide 3 defaults to virtual modules
+      outputStructure: 'message-modules',
       emitTsDeclarations: true,
     }),
     icons({
