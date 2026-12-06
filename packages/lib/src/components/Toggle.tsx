@@ -4,7 +4,7 @@ import { createContext, useContext, type Component, splitProps } from 'solid-js'
 import { cn, tv, type VariantProps } from 'tailwind-variants';
 
 export const toggleVariants = tv({
-  base: 'gap-1 text-sm font-medium [&_svg:not([class*="size-"])]:size-4 group/toggle inline-flex items-center justify-center rounded-lg whitespace-nowrap transition-all outline-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/60 disabled:pointer-events-none disabled:opacity-50 data-pressed:bg-accent data-pressed:text-accent-foreground data-[invalid=true]:border-destructive data-[invalid=true]:ring-destructive/20 data-[state=on]:bg-accent data-[state=on]:text-accent-foreground dark:data-[invalid=true]:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0',
+  base: 'gap-1 text-sm font-medium [&_svg:not([class*="size-"])]:size-4 group/toggle inline-flex items-center justify-center rounded-lg whitespace-nowrap transition-all outline-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/60 disabled:pointer-events-none disabled:opacity-50 data-pressed:bg-accent data-pressed:text-accent-foreground data-[invalid=true]:border-destructive data-[invalid=true]:ring-destructive/20 dark:data-[invalid=true]:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0',
   variants: {
     variant: {
       default: 'bg-transparent',
@@ -114,6 +114,9 @@ export const ToggleGroupItem: Component<ToggleGroupItemProps> = (props) => {
           variant: variant(),
           size: size(),
         }),
+        // Group items report their state only through data-state; a standalone
+        // Toggle uses data-pressed alone so consumers can override its colours.
+        'data-[state=on]:bg-accent data-[state=on]:text-accent-foreground',
         local.class,
       )}
       {...others}
